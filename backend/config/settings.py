@@ -30,7 +30,17 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-u%2u-f^w*(d+e&im2w5dw!jd+7
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+_raw_allowed_hosts = os.getenv('ALLOWED_HOSTS', '')
+_env_allowed_hosts = [
+    host.strip() for host in _raw_allowed_hosts.split(',') if host.strip()
+]
+_default_allowed_hosts = {
+    'localhost',
+    '127.0.0.1',
+    '0.0.0.0',
+    '10.0.2.2',  # Android emulator loopback
+}
+ALLOWED_HOSTS = list(_default_allowed_hosts.union(_env_allowed_hosts))
 
 
 # Application definition
